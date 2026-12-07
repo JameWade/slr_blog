@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">Layered responsibility view（分层职责视图）</text>
+
+  <!-- Bitcoin L1 -->
+  <rect x="20" y="58" width="920" height="106" rx="10" fill="#e8f1f8" stroke="#006cac" stroke-width="1.5"/>
+  <text x="480" y="92" text-anchor="middle" font-size="21" font-weight="700" fill="#004a73">Bitcoin L1</text>
+  <text x="480" y="122" text-anchor="middle" font-size="15" fill="#333333">publishes bytes · orders blocks · selects the active chain</text>
+  <text x="480" y="148" text-anchor="middle" font-size="14" fill="#555555">发布转账信封字节 · 排序区块 · 选定活动链；共识内不做任何屏蔽验证</text>
+
+  <!-- Shielded replay layer -->
+  <rect x="90" y="200" width="780" height="242" rx="12" fill="#f5f5f5" stroke="#888888" stroke-width="1.2"/>
+  <text x="112" y="230" font-size="17" font-weight="700" fill="#1a1a1a">Shielded replay layer · 屏蔽重放层</text>
+
+  <rect x="120" y="258" width="215" height="118" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="227" y="290" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">Indexer</text>
+  <text x="227" y="318" text-anchor="middle" font-size="14" fill="#333333">索引器 · 读链</text>
+  <text x="227" y="342" text-anchor="middle" font-size="14" fill="#333333">按序重放 canonical replay</text>
+
+  <rect x="372" y="258" width="215" height="118" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="479" y="290" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">Verifier</text>
+  <text x="479" y="318" text-anchor="middle" font-size="14" fill="#333333">验证器 · 有效性关卡</text>
+  <text x="479" y="342" text-anchor="middle" font-size="14" fill="#333333">验算证明与状态</text>
+
+  <rect x="624" y="258" width="215" height="118" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="731" y="290" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">State</text>
+  <text x="731" y="318" text-anchor="middle" font-size="14" fill="#333333">状态</text>
+  <text x="731" y="342" text-anchor="middle" font-size="14" fill="#333333">票据树 · nullifier 集 · 区块根</text>
+
+  <!-- arrows inside replay layer -->
+  <line x1="335" y1="317" x2="366" y2="317" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="350" y="306" text-anchor="middle" font-size="12" fill="#555555">candidate</text>
+  <line x1="587" y1="317" x2="618" y2="317" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="602" y="306" text-anchor="middle" font-size="12" fill="#555555">accepted</text>
+
+  <!-- ordered blocks: Bitcoin -> Indexer -->
+  <line x1="250" y1="164" x2="250" y2="252" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="260" y="212" font-size="13" fill="#555555">ordered blocks</text>
+
+  <!-- state views: State -> Wallets -->
+  <line x1="731" y1="376" x2="731" y2="474" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="741" y="432" font-size="13" fill="#555555">state views</text>
+
+  <!-- Wallets -->
+  <rect x="20" y="480" width="920" height="86" rx="10" fill="#eef6ec" stroke="#5b8a6d" stroke-width="1.5"/>
+  <text x="480" y="514" text-anchor="middle" font-size="20" font-weight="700" fill="#2e5238">Wallets · 钱包</text>
+  <text x="480" y="542" text-anchor="middle" font-size="15" fill="#333333">构造转账 · 扫描输出 · 获取 Merkle 见证</text>
+
+  <!-- publish envelopes: Wallets -> Bitcoin -->
+  <line x1="60" y1="480" x2="60" y2="170" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="70" y="464" font-size="13" fill="#555555">publish envelopes</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#333333"/>
+    </marker>
+  </defs>
+</svg>

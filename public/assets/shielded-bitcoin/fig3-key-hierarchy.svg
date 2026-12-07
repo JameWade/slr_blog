@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="300" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">Wallet key separation（钱包密钥分层）</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <rect x="640" y="52" width="300" height="66" rx="8" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+  <text x="656" y="74" font-size="13" font-weight="700" fill="#1a1a1a">Legend</text>
+  <rect x="656" y="82" width="26" height="14" fill="#d9d9d9" stroke="#666666"/>
+  <text x="690" y="94" font-size="12" fill="#333333">Secret / 花费关键</text>
+  <rect x="810" y="82" width="26" height="14" fill="#ffffff" stroke="#666666"/>
+  <text x="842" y="94" font-size="12" fill="#333333">只读</text>
+  <rect x="656" y="100" width="26" height="14" fill="#ffffff" stroke="#666666" stroke-dasharray="4 3"/>
+  <text x="690" y="112" font-size="12" fill="#333333">Public / 公开</text>
+
+  <!-- seed -> master -->
+  <rect x="330" y="56" width="300" height="62" rx="8" fill="#d9d9d9" stroke="#666666" stroke-width="1.2"/>
+  <text x="480" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">seed_wallet</text>
+  <text x="480" y="104" text-anchor="middle" font-size="13" fill="#333333">32 字节私钥恢复根</text>
+
+  <line x1="480" y1="118" x2="480" y2="154" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="330" y="156" width="300" height="62" rx="8" fill="#d9d9d9" stroke="#666666" stroke-width="1.2"/>
+  <text x="480" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">sk_master</text>
+  <text x="480" y="204" text-anchor="middle" font-size="13" fill="#333333">域分隔 HKDF 根</text>
+
+  <!-- distribution bus -->
+  <line x1="480" y1="218" x2="480" y2="246" stroke="#333333" stroke-width="1.5"/>
+  <line x1="160" y1="246" x2="800" y2="246" stroke="#333333" stroke-width="1.5"/>
+  <line x1="160" y1="246" x2="160" y2="272" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="480" y1="246" x2="480" y2="272" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="800" y1="246" x2="800" y2="272" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="168" y="240" font-size="11" fill="#555555">HKDF_vk_out</text>
+  <text x="488" y="240" font-size="11" fill="#555555">HKDF_spend</text>
+  <text x="808" y="240" font-size="11" fill="#555555">HKDF_vk_in</text>
+
+  <!-- Outgoing recovery -->
+  <rect x="20" y="276" width="280" height="300" rx="10" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="36" y="304" font-size="16" font-weight="700" fill="#1a1a1a">Outgoing recovery</text>
+  <rect x="218" y="288" width="68" height="20" rx="4" fill="#eef1f3" stroke="#888888"/>
+  <text x="252" y="302" text-anchor="middle" font-size="10.5" fill="#333333">READ ONLY</text>
+  <text x="36" y="326" font-size="13" fill="#555555">发送方恢复 · 只读</text>
+  <rect x="40" y="340" width="240" height="52" rx="6" fill="#ffffff" stroke="#666666"/>
+  <text x="160" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">vk_out</text>
+  <text x="160" y="382" text-anchor="middle" font-size="12.5" fill="#333333">外发查看密钥</text>
+  <line x1="160" y1="392" x2="160" y2="412" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="40" y="414" width="240" height="52" rx="6" fill="#ffffff" stroke="#666666"/>
+  <text x="160" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">ct_out</text>
+  <text x="160" y="456" text-anchor="middle" font-size="12.5" fill="#333333">已发送输出恢复记录</text>
+  <text x="160" y="540" text-anchor="middle" font-size="13" fill="#555555">只揭示发送历史，不授予花费权。</text>
+
+  <!-- Spend authority -->
+  <rect x="340" y="276" width="280" height="300" rx="10" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="356" y="304" font-size="16" font-weight="700" fill="#1a1a1a">Spend authority</text>
+  <rect x="538" y="288" width="68" height="20" rx="4" fill="#e8e8e8" stroke="#888888"/>
+  <text x="572" y="302" text-anchor="middle" font-size="10.5" fill="#333333">SECRET</text>
+  <text x="356" y="326" font-size="13" fill="#555555">花费授权 · 秘密</text>
+  <rect x="360" y="336" width="240" height="48" rx="6" fill="#d9d9d9" stroke="#666666"/>
+  <text x="480" y="357" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">sk_spend</text>
+  <text x="480" y="376" text-anchor="middle" font-size="12.5" fill="#333333">花费授权标量</text>
+  <line x1="480" y1="384" x2="480" y2="400" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="490" y="396" font-size="11" fill="#555555">HKDF_sk_nf</text>
+  <rect x="360" y="402" width="240" height="48" rx="6" fill="#d9d9d9" stroke="#666666"/>
+  <text x="480" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">sk_nf</text>
+  <text x="480" y="442" text-anchor="middle" font-size="12.5" fill="#333333">nullifier 密钥</text>
+  <line x1="480" y1="450" x2="480" y2="466" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="490" y="462" font-size="11" fill="#555555">+ ρ, 位置</text>
+  <rect x="360" y="468" width="240" height="48" rx="6" fill="#ffffff" stroke="#666666" stroke-dasharray="5 3"/>
+  <text x="480" y="489" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">nf</text>
+  <text x="480" y="508" text-anchor="middle" font-size="12.5" fill="#333333">公开花费标记</text>
+  <text x="480" y="548" text-anchor="middle" font-size="13" fill="#555555">只有这一支系能授权花费。</text>
+
+  <!-- Incoming viewing -->
+  <rect x="660" y="276" width="280" height="300" rx="10" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="676" y="304" font-size="16" font-weight="700" fill="#1a1a1a">Incoming viewing</text>
+  <rect x="858" y="288" width="68" height="20" rx="4" fill="#eef1f3" stroke="#888888"/>
+  <text x="892" y="302" text-anchor="middle" font-size="10.5" fill="#333333">READ ONLY</text>
+  <text x="676" y="326" font-size="13" fill="#555555">接收方查看 · 只读</text>
+  <rect x="680" y="334" width="240" height="44" rx="6" fill="#ffffff" stroke="#666666"/>
+  <text x="800" y="353" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a1a">vk_in</text>
+  <text x="800" y="371" text-anchor="middle" font-size="12" fill="#333333">入账查看密钥</text>
+  <line x1="800" y1="378" x2="800" y2="390" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="680" y="392" width="240" height="44" rx="6" fill="#ffffff" stroke="#666666"/>
+  <text x="800" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a1a">sk_view</text>
+  <text x="800" y="429" text-anchor="middle" font-size="12" fill="#333333">接收密钥协商标量</text>
+  <line x1="800" y1="436" x2="800" y2="448" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="680" y="450" width="240" height="44" rx="6" fill="#ffffff" stroke="#666666" stroke-dasharray="5 3"/>
+  <text x="800" y="469" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a1a">pk_d</text>
+  <text x="800" y="487" text-anchor="middle" font-size="12" fill="#333333">由 sk_view 与 d 导出</text>
+  <line x1="800" y1="494" x2="800" y2="506" stroke="#333333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="810" y="502" font-size="11" fill="#555555">+ d</text>
+  <rect x="680" y="508" width="240" height="44" rx="6" fill="#ffffff" stroke="#666666" stroke-dasharray="5 3"/>
+  <text x="800" y="527" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a1a">addr_d</text>
+  <text x="800" y="545" text-anchor="middle" font-size="12" fill="#333333">(d, pk_d) 收款地址</text>
+  <text x="800" y="570" text-anchor="middle" font-size="12" fill="#555555">可交出查看权而不交出花费权。</text>
+</svg>

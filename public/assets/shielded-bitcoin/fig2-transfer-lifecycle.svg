@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 950" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="950" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">Transfer lifecycle（转账全生命周期）</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <!-- Build -->
+  <rect x="20" y="56" width="920" height="280" fill="#f7f9fb"/>
+  <rect x="20" y="56" width="120" height="280" fill="#e8f1f8"/>
+  <text x="80" y="188" text-anchor="middle" font-size="18" font-weight="700" fill="#004a73">构建</text>
+  <text x="80" y="212" text-anchor="middle" font-size="13" fill="#555555">Build</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <rect x="152" y="68" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="96"><tspan font-weight="700">1. 选输入票据</tspan> — Alice 选出 N 张未花费票据，覆盖付款金额</text>
+    <rect x="152" y="120" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="148"><tspan font-weight="700">2. 同步状态</tspan> — 票据树、Merkle 路径、nullifier 集、根窗口</text>
+    <rect x="152" y="172" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="200"><tspan font-weight="700">3. 重建输入</tspan> — 重推随机数，验算票据指纹一致</text>
+    <rect x="152" y="224" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="252"><tspan font-weight="700">4. 创建输出票据</tspan> — 收款票据 + 可选找零票据</text>
+    <rect x="152" y="276" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="304"><tspan font-weight="700">5. 派生 nullifier</tspan> — 每输入一个：sk_nf + ρ + 位置，确认未花费</text>
+  </g>
+
+  <!-- Prove -->
+  <rect x="20" y="348" width="920" height="176" fill="#f7f9fb"/>
+  <rect x="20" y="348" width="120" height="176" fill="#e8f1f8"/>
+  <text x="80" y="428" text-anchor="middle" font-size="18" font-weight="700" fill="#004a73">证明</text>
+  <text x="80" y="452" text-anchor="middle" font-size="13" fill="#555555">Prove</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <rect x="152" y="360" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="388"><tspan font-weight="700">6. 加密输出</tspan> — ECDH 生成 ct_note，构造发送方恢复包 ct_out</text>
+    <rect x="152" y="412" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="440"><tspan font-weight="700">7. 组装信封</tspan> — 锚点、nullifier、密文、临时公钥与 h_body</text>
+    <rect x="152" y="464" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="492"><tspan font-weight="700">8. 生成证明</tspan> — statement + witness，证明绑定 h_body</text>
+  </g>
+
+  <!-- Publish -->
+  <rect x="20" y="536" width="920" height="72" fill="#f7f9fb"/>
+  <rect x="20" y="536" width="120" height="72" fill="#e8f1f8"/>
+  <text x="80" y="570" text-anchor="middle" font-size="18" font-weight="700" fill="#004a73">发布</text>
+  <text x="80" y="592" text-anchor="middle" font-size="13" fill="#555555">Publish</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <rect x="152" y="548" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="576"><tspan font-weight="700">9. 发布载体交易</tspan> — 信封进 OP_RETURN，UTXO 付矿工费，区块确认排序</text>
+  </g>
+
+  <!-- Replay -->
+  <rect x="20" y="620" width="920" height="176" fill="#f7f9fb"/>
+  <rect x="20" y="620" width="120" height="176" fill="#e8f1f8"/>
+  <text x="80" y="700" text-anchor="middle" font-size="18" font-weight="700" fill="#004a73">重放</text>
+  <text x="80" y="724" text-anchor="middle" font-size="13" fill="#555555">Replay</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <rect x="152" y="632" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="660"><tspan font-weight="700">10. 提取信封</tspan> — 从区块读载荷，识别版本与类型</text>
+    <rect x="152" y="684" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="712"><tspan font-weight="700">11. 校验</tspan> — 解析、h_body、锚点窗口、nullifier、证明</text>
+    <rect x="152" y="736" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="764"><tspan font-weight="700">12. 更新状态</tspan> — 追加叶子、分配位置、记入 nullifier、产生新根</text>
+  </g>
+
+  <!-- Recover -->
+  <rect x="20" y="808" width="920" height="124" fill="#f7f9fb"/>
+  <rect x="20" y="808" width="120" height="124" fill="#e8f1f8"/>
+  <text x="80" y="862" text-anchor="middle" font-size="18" font-weight="700" fill="#004a73">恢复</text>
+  <text x="80" y="886" text-anchor="middle" font-size="13" fill="#555555">Recover</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <rect x="152" y="820" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="848"><tspan font-weight="700">13. 扫描输出并试解密</tspan> — 接收方用 sk_view 解 ct_note，发送方用 vk_out 恢复找零</text>
+    <rect x="152" y="872" width="788" height="44" rx="8" fill="#ffffff" stroke="#006cac" stroke-width="1.2"/>
+    <text x="168" y="900"><tspan font-weight="700">14. 验算后入账</tspan> — 重算票据承诺一致，记入余额，方可花费</text>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#333333" stroke-width="1.5" fill="none">
+    <line x1="546" y1="112" x2="546" y2="119" marker-end="url(#arr)"/>
+    <line x1="546" y1="164" x2="546" y2="171" marker-end="url(#arr)"/>
+    <line x1="546" y1="216" x2="546" y2="223" marker-end="url(#arr)"/>
+    <line x1="546" y1="268" x2="546" y2="275" marker-end="url(#arr)"/>
+    <line x1="546" y1="320" x2="546" y2="359" marker-end="url(#arr)"/>
+    <line x1="546" y1="404" x2="546" y2="411" marker-end="url(#arr)"/>
+    <line x1="546" y1="456" x2="546" y2="463" marker-end="url(#arr)"/>
+    <line x1="546" y1="508" x2="546" y2="547" marker-end="url(#arr)"/>
+    <line x1="546" y1="592" x2="546" y2="631" marker-end="url(#arr)"/>
+    <line x1="546" y1="676" x2="546" y2="683" marker-end="url(#arr)"/>
+    <line x1="546" y1="728" x2="546" y2="735" marker-end="url(#arr)"/>
+    <line x1="546" y1="780" x2="546" y2="819" marker-end="url(#arr)"/>
+    <line x1="546" y1="864" x2="546" y2="871" marker-end="url(#arr)"/>
+  </g>
+</svg>
